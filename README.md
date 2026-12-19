@@ -168,8 +168,8 @@ A push to `master` with a version not yet on npm publishes it with provenance (`
 - The memory barcode reader's dump import (`recordImport`, `getImport`, `listImports`,
   `parseReaderDump`), the match of readings to a multi-object visit (`matchImport`,
   `visitReadings`, `matchReadings`, `codeKey`) and the visit's bulk "ok" and missing list
-  (`planVisitClose`) are gone with their tables (service engine Ek A: "bellekli okuyucu",
-  "çok nesneli ziyaret").
+  (`planVisitClose`) are gone with their tables (the memory reader and the
+  multi-object visit are not in the service engine's scope).
 - A field form has one `object` (or null) instead of `objects`; an object has no `label` and no
   `lastResults`, and the list row's `objectCount` is `objectName`.
 - Refusal codes carry `details.reason`; a stale `version` is data's `VERSION_CONFLICT`.
