@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-28
+
 ### Fixed
 
 - The print pack gives the customer's telephone the way it is read out (`0532 111 22 33`), not the way it is stored

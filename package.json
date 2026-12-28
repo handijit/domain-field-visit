@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/domain-field-visit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Field work of Han Dijit desktop programs: a resource's day list (the ordered jobs of a technician or crew for a day, with planned times) and the print data of the day's field forms (job list and, per job, customer, object, complaint, previous intervention, location note, fault code causes, form fields, checklist, signature area).",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",
