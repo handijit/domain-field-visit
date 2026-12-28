@@ -6,6 +6,11 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The print pack gives the customer's telephone the way it is read out (`0532 111 22 33`), not the way it is stored
+  (`+905321112233`), on the day list and on the job's form; a number that is not a Turkish one stays as it was typed.
+
 ## [1.0.0] - 2026-12-14
 
 First release under the `@handijitcom` scope: previously `@handijit/domain-field-visit` 0.1.1,

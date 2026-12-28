@@ -197,6 +197,23 @@ describe("buildPrintPack", () => {
     expect(pack.forms[1]?.object).toBeNull();
   });
 
+  // Guard: the paper read "+905321112233", as the card keeps it.
+  test("gives the telephone the way it is read out, a foreign one as it was typed", () => {
+    const phones = (phone: string): (string | undefined)[] => {
+      const { list, forms } = buildPrintPack(dayList, [
+        { ...full, customer: { name: "Gül Apartmanı", phone } },
+        bare,
+      ]);
+      return [list[0]?.phone, forms[0]?.customer.phone];
+    };
+    for (const stored of ["+905321112233", "0532 111 22 33"])
+      expect(phones(stored)).toEqual(["0532 111 22 33", "0532 111 22 33"]);
+    expect(phones("+4917612345678")).toEqual([
+      "+4917612345678",
+      "+4917612345678",
+    ]);
+  });
+
   test("heads every day of the week by its Turkish name", () => {
     const days = [
       ["2026-11-09", "09.11.2026 Pazartesi"],

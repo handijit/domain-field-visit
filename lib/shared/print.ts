@@ -1,5 +1,6 @@
 import { isCalendarDate } from "@handijitcom/data";
 import { DAY_NAMES, getIsoWeekday } from "@handijitcom/date";
+import { formatPhone } from "@handijitcom/tr";
 
 import type { DayList, RecordRef } from "../types/model";
 import type {
@@ -111,6 +112,7 @@ const formOf = (
     input.location === undefined || input.location === null
       ? {}
       : c.record(input.location, "location");
+  const phone = c.text(customer.phone, "phone");
   const signatureLabels = c
     .list<unknown>(input.signatureLabels, "signatureLabels")
     .map((value) => c.text(value, "signatureLabels", { required: true }));
@@ -124,7 +126,8 @@ const formOf = (
     note: slot.note,
     customer: {
       name: c.text(customer.name, "customerName", { required: true }),
-      phone: c.text(customer.phone, "phone"),
+      // As it is read out, not as it is stored ("+90532…"); a foreign number stays as it was typed.
+      phone: formatPhone(phone) ?? phone,
       address: c.text(customer.address, "address", { max: LIMITS.formText }),
       contactPerson: c.text(customer.contactPerson, "contactPerson"),
     },
