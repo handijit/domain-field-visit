@@ -6,16 +6,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
-// The pure entry may load the pure entries of data and date, never data's SQLite layer nor Node;
-// the SQLite entry adds data's SQLite layer and tr (the sort key) and reaches the pure one by the
-// package's published name; the testing entry loads tr and the pure one.
-const PURE = ["@handijitcom/data", "@handijitcom/date"];
+// The pure entry may load the pure entries of data and date, and tr (a telephone as it is read
+// out), never data's SQLite layer nor Node; the SQLite entry adds data's SQLite layer and reaches
+// the pure one by the package's published name; the testing entry loads tr and the pure one.
+const PURE = ["@handijitcom/data", "@handijitcom/date", "@handijitcom/tr"];
 const ALLOWED = {
   index: PURE,
   sqlite: [
     ...PURE,
     "@handijitcom/data/sqlite",
-    "@handijitcom/tr",
     "@handijitcom/domain-field-visit",
   ],
   testing: ["@handijitcom/tr", "@handijitcom/domain-field-visit"],
